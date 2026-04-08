@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dijital Mağaza - Lisans Anahtarları & Ürünler</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo">DijitalMağaza</h1>
+                <ul class="nav-menu">
+                    <li><a href="#home">Ana Sayfa</a></li>
+                    <li><a href="#products">Ürünler</a></li>
+                    <li><a href="#admin" onclick="toggleAdmin()">Admin</a></li>
+                    <li><a href="#" onclick="showCart()">Sepet (<span id="cart-count">0</span>)</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Dijital Ürünler & Lisans Anahtarları</h2>
+            <p>Anında teslimat! Güvenli ödeme ile lisans anahtarlarınızı hemen alın.</p>
+            <button onclick="scrollToProducts()" class="cta-btn">Alışverişe Başla</button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2>Ürünlerimiz</h2>
+            <div class="filters">
+                <input type="text" id="search" placeholder="Ürün ara...">
+                <select id="category">
+                    <option value="">Tüm Kategoriler</option>
+                    <option value="software">Yazılım</option>
+                    <option value="ebook">E-Kitap</option>
+                    <option value="game">Oyun</option>
+                </select>
+            </div>
+            <div id="product-list" class="product-grid"></div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h3>Sepetiniz</h3>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                <strong>Toplam: <span id="cart-total">0 TL</span></strong>
+            </div>
+            <button id="checkout-btn" class="checkout-btn" onclick="checkout()">Ödeme Yap</button>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleAdmin()">&times;</span>
+            <h3>Admin Paneli</h3>
+            <div class="admin-form">
+                <input type="text" id="admin-name" placeholder="Ürün Adı">
+                <input type="text" id="admin-price" placeholder="Fiyat (TL)">
+                <input type="text" id="admin-license" placeholder="Lisans Anahtarı (opsiyonel)">
+                <select id="admin-category">
+                    <option value="software">Yazılım</option>
+                    <option value="ebook">E-Kitap</option>
+                    <option value="game">Oyun</option>
+                </select>
+                <textarea id="admin-desc" placeholder="Açıklama"></textarea>
+                <button onclick="addProduct()">Ürün Ekle</button>
+            </div>
+            <h4>Siparişler</h4>
+            <div id="orders-list"></div>
+        </div>
+    </div>
+
+    <!-- Checkout Form -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckout()">&times;</span>
+            <h3>Ödeme</h3>
+            <form id="payment-form">
+                <div id="card-element"></div>
+                <div id="card-errors" role="alert"></div>
+                <input type="email" id="customer-email" placeholder="E-posta adresiniz" required>
+                <button type="submit" id="submit-payment">Ödemeyi Tamamla (0 TL)</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
